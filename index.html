@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#064b30">
 <title>আবনায়ে (আল মারুফ) নূরানী বোর্ড, খুলনা</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f4f7f1;--card:#fff;--ink:#183d2b;--line:#dce9df;--green:#075c3a}
@@ -20,7 +23,7 @@ section{display:none}section.on{display:block}
 h2{font-size:19px;margin:0 0 8px}
 .count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
 .count b{display:block;font-size:24px}
-.btn{display:block;width:100%;text-align:center;text-decoration:none;border:0;border-radius:12px;padding:12px;margin-top:10px;background:var(--green);color:#fff;font:inherit;font-weight:700}
+.btn[hidden]{display:none}.btn{display:block;width:100%;text-align:center;text-decoration:none;border:0;border-radius:12px;padding:12px;margin-top:10px;background:var(--green);color:#fff;font:inherit;font-weight:700}
 iframe{width:100%;height:1500px;border:0;border-radius:12px;background:#fff}
 nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 nav button{border:0;background:none;color:var(--ink);font:inherit;font-size:14px;padding:9px 2px;border-radius:10px}
@@ -53,6 +56,7 @@ nav button.on{background:#edf6f0;color:#075c3a;font-weight:700}
 </header>
 <main>
 <section id="home" class="on">
+<button class="btn" id="install">📲 অ্যাপ ইনস্টল করুন</button>
 <div class="box"><h2>📅 আবনা সম্মেলন</h2>
 <p>১৪ জানুয়ারি ২০২৭, বৃহস্পতিবার, সকাল ৯টা<br>📍 শামসুল উলুম রহমানিয়া মাদরাসা, নওয়াপাড়া, অভয়নগর, যশোর</p>
 <div class="count" id="count"></div>
@@ -105,7 +109,7 @@ const V='https://www.gstatic.com/firebasejs/11.6.1/firebase-';
 const {initializeApp}=await import(V+'app.js');
 const F=await import(V+'firestore.js');
 const A=await import(V+'auth.js');
-const app=initializeApp({apiKey:"AIzaSyBlsAWfhdKDLJaJcdj4wSxC72ofTHb3zUk",authDomain:"abna-almaruf.firebaseapp.com",projectId:"abna-almaruf",storageBucket:"abna-almaruf.firebasestorage.app",messagingSenderId:"527304069968",appId:"1:527304069968:web:cf99457dd5ab3317d31255"});
+const app=initializeApp({apiKey:"AIzaSyBlsAWfhDkDLJaJcdj4wSxC72oFtHb3zUk",authDomain:"abna-almaruf.firebaseapp.com",projectId:"abna-almaruf",storageBucket:"abna-almaruf.firebasestorage.app",messagingSenderId:"527304069968",appId:"1:527304069968:web:cf99457dd5ab3317d31255"});
 const db=F.getFirestore(app),auth=A.getAuth(app),$=i=>document.getElementById(i);
 const FIELDS={
  members:[['regNo','নিবন্ধন নং'],['name','নাম'],['batch','ব্যাচ নং'],['place','প্রশিক্ষণের স্থান'],['ustad','প্রশিক্ষণের উস্তাদ'],['phone','মোবাইল'],['address','ঠিকানা']],
@@ -180,6 +184,18 @@ document.addEventListener('click',async e=>{
 ['qName','qReg','qBatch'].forEach(i=>$(i).oninput=()=>draw('members'));
 Object.keys(FIELDS).forEach(k=>F.onSnapshot(F.collection(db,k),s=>{data[k]=s.docs.map(d=>({...d.data(),id:d.id}));failed[k]=false;bars();},()=>{failed[k]=true;draw(k);}));
 A.onAuthStateChanged(auth,u=>{admin=u?.email==='almaruf250250@gmail.com';bars();});
+</script>
+<script>
+if('serviceWorker' in navigator)navigator.serviceWorker.register('service-worker.js');
+let ask;
+const ib=document.getElementById('install');
+if(matchMedia('(display-mode: standalone)').matches)ib.hidden=true;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;});
+ib.onclick=async()=>{
+  if(ask){ask.prompt();await ask.userChoice;ask=null;}
+  else alert('Chrome-এর ⋮ মেনু থেকে "Add to Home screen" বা "Install app" চাপুন।');
+};
+addEventListener('appinstalled',()=>ib.hidden=true);
 </script>
 </body>
 </html>
