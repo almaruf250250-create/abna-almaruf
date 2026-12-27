@@ -8,7 +8,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f4f7f1;--card:#fff;--ink:#183d2b;--line:#dce9df;--green:#075c3a}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c1811;--card:#14261c;--ink:#e5f1e9;--line:#2b4636;--green:#168256}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",sans-serif;line-height:1.7;padding-bottom:130px}
 header{text-align:center;color:#fff;background:radial-gradient(120% 90% at 50% 0,#0f6b45,#04281b);padding:22px 14px}
@@ -31,6 +30,18 @@ dialog{width:min(94vw,440px);border:1px solid var(--line);border-radius:16px;bac
 .row{display:flex;gap:8px}.del{background:#b3261e}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gal .box{padding:8px;margin:0}.gal img{width:100%;border-radius:10px;display:block}
 .link{background:none;border:0;color:var(--ink);text-decoration:underline;font:inherit;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.card{background:var(--card);border:1px solid #d9c68a;border-radius:18px;padding:18px 8px;color:var(--ink);font:inherit;font-weight:700;box-shadow:0 6px 20px #063d2912}
+.card span{display:block;font-size:34px;margin-bottom:6px}
+.stat{text-align:center;margin:0}.stat b{display:block;font-size:28px;color:var(--green)}
+nav{grid-template-columns:repeat(5,1fr)!important}nav button{font-size:12px!important}nav span{display:block;font-size:21px}
+body{background:#f9f7ef;color:#183d2b}
+.box,.card{background:#fff;border:1.5px solid #d9c384;border-radius:18px;box-shadow:0 6px 18px #8a6d1f14}
+.stat{background:#fffdf6}.stat b{color:#075c3a}
+.card{padding:22px 8px 18px;font-size:15px}.card span{font-size:40px;line-height:1.3}
+header{border-bottom:3px solid #d9c384}
+nav{background:#fff;border-top:1.5px solid #d9c384}
+nav button.on{background:#edf6f0;color:#075c3a;font-weight:700}
 </style>
 </head>
 <body>
@@ -47,6 +58,9 @@ dialog{width:min(94vw,440px);border:1px solid var(--line);border-radius:16px;bac
 <div class="count" id="count"></div>
 <button class="btn" data-go="reg">📝 রেজিস্ট্রেশন করুন</button>
 <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E0%A6%B6%E0%A6%BE%E0%A6%AE%E0%A6%B8%E0%A7%81%E0%A6%B2%20%E0%A6%89%E0%A6%B2%E0%A7%81%E0%A6%AE%20%E0%A6%B0%E0%A6%B9%E0%A6%AE%E0%A6%BE%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE%20%E0%A6%AE%E0%A6%BE%E0%A6%A6%E0%A6%B0%E0%A6%BE%E0%A6%B8%E0%A6%BE%20%E0%A6%A8%E0%A6%93%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE">📍 ম্যাপে দেখুন</a></div>
+<div class="grid"><div class="box stat"><b id="memberStat">—</b>তালিকাভুক্ত সদস্য</div><div class="box stat"><b>২০২৭</b>সম্মেলন বর্ষ</div></div>
+<p>প্রয়োজনীয় বিভাগ</p>
+<div class="grid"><button class="card" data-go="reg"><span>📝</span>অনলাইন রেজিস্ট্রেশন</button><button class="card" data-go="mem"><span>👥</span>সদস্য তালিকা</button><button class="card" data-go="ust"><span>🎓</span>উস্তাদগণের তালিকা</button><button class="card" data-go="com"><span>🤝</span>কমিটিবৃন্দ</button><button class="card" data-go="gallery"><span>🖼️</span>ছবি ও স্মৃতি</button><button class="card" data-go="contact"><span>☎️</span>যোগাযোগ</button></div>
 </section>
 <section id="reg">
 <div class="box"><h2>📝 রেজিস্ট্রেশন</h2>
@@ -69,12 +83,7 @@ dialog{width:min(94vw,440px);border:1px solid var(--line);border-radius:16px;bac
 <a class="btn" target="_blank" rel="noopener" href="https://wa.me/8801988513458">WhatsApp</a></div>
 </section>
 </main>
-<nav>
-<button class="on" data-go="home">হোম</button>
-<button data-go="reg">রেজিস্ট্রেশন</button>
-<button data-go="mem">সদস্য</button><button data-go="ust">উস্তাদ</button><button data-go="com">কমিটি</button><button data-go="gallery">গ্যালারি</button>
-<button data-go="contact">যোগাযোগ</button>
-</nav>
+<nav><button class="on" data-go="home"><span>🏠</span>হোম</button><button data-go="reg"><span>📝</span>রেজিস্ট্রেশন</button><button data-go="mem"><span>👥</span>সদস্য</button><button data-go="gallery"><span>🖼️</span>গ্যালারি</button><button data-go="contact"><span>☎️</span>যোগাযোগ</button></nav>
 <script>
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-go]');if(!b)return;
@@ -110,6 +119,7 @@ const en=v=>String(v??'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮�
 const num=v=>parseInt(en(v),10)||0;
 function draw(k){
   const box=$('list-'+k);
+  if(k==='members'&&data[k])$('memberStat').textContent=data[k].length.toLocaleString('bn-BD');
   if(failed[k]){box.innerHTML='<div class="box">তথ্য লোড করা যায়নি। ইন্টারনেট ও Firestore Rules যাচাই করুন।</div>';return;}
   if(!data[k])return;
   let l=[...data[k]];
