@@ -89,12 +89,23 @@ nav button.on{background:#edf6f0;color:#075c3a;font-weight:700}
 </main>
 <nav><button class="on" data-go="home"><span>🏠</span>হোম</button><button data-go="reg"><span>📝</span>রেজিস্ট্রেশন</button><button data-go="mem"><span>👥</span>সদস্য</button><button data-go="gallery"><span>🖼️</span>গ্যালারি</button><button data-go="contact"><span>☎️</span>যোগাযোগ</button></nav>
 <script>
+function show(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+  document.querySelectorAll('nav button').forEach(n=>n.classList.toggle('on',n.dataset.go===id));
+  scrollTo(0,0);
+}
+if(history.state&&history.state.page)show(history.state.page);
+else history.replaceState({page:'home'},'');
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-go]');if(!b)return;
-  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.go));
-  document.querySelectorAll('nav button').forEach(n=>n.classList.toggle('on',n.dataset.go===b.dataset.go));
-  scrollTo(0,0);
+  const id=b.dataset.go,now=history.state?.page||'home';
+  if(id===now){show(id);return;}
+  if(id==='home'){history.back();return;}
+  if(now==='home')history.pushState({page:id},'');
+  else history.replaceState({page:id},'');
+  show(id);
 });
+addEventListener('popstate',e=>show(e.state?.page||'home'));
 const bn=n=>n.toLocaleString('bn-BD');
 function tick(){
   const d=Math.max(0,new Date('2027-01-14T09:00:00+06:00')-Date.now());
